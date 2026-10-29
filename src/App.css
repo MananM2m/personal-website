@@ -1,4 +1,5 @@
 .home {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -6,6 +7,37 @@
   gap: 10px;
   min-height: 100svh;
   padding: 24px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.identity h1 {
+  margin: 0;
+  color: #f6f5f0;
+  font-family: var(--sans);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.identity .gm-symbol {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  transform: translateY(2px);
+}
+
+.identity .flag-symbol {
+  display: block;
+  width: 32px;
+  height: auto;
+  border-radius: 1px;
 }
 
 .chessboard {
@@ -181,6 +213,15 @@
 
   .brilliant-icon {
     width: clamp(22px, 6vw, 28px);
+  }
+
+  .identity .gm-symbol {
+    width: 34px;
+    height: 34px;
+  }
+
+  .identity .flag-symbol {
+    width: 28px;
   }
 }
 

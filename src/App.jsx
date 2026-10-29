@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import bishopImage from './assets/Chess_bdt45.svg'
 import brilliantIcon from './assets/brilliant!.png'
+import flagImage from './assets/flag.png'
+import gmSymbol from './assets/gm_symbol.png'
 import kingImage from './assets/Chess_kdt45.svg'
 import knightImage from './assets/Chess_ndt45.svg'
 import pawnImage from './assets/Chess_pdt45.svg'
@@ -21,6 +23,11 @@ function App() {
 
   return (
     <main className="home" aria-label="Personal portfolio home">
+      <header className="identity">
+        <h1>Manan Mishra</h1>
+        <img className="gm-symbol" src={gmSymbol} alt="Grandmaster" />
+        <img className="flag-symbol" src={flagImage} alt="United States flag" />
+      </header>
       <div className="chessboard" role="group" aria-label="Choose a section">
         {Array.from({ length: 64 }, (_, index) => {
           const piece = pieceAtSquare.get(index)
