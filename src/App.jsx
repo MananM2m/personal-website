@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import bishopImage from './assets/Chess_bdt45.svg'
+import brilliantIcon from './assets/brilliant!.png'
 import kingImage from './assets/Chess_kdt45.svg'
 import knightImage from './assets/Chess_ndt45.svg'
 import pawnImage from './assets/Chess_pdt45.svg'
@@ -39,6 +40,7 @@ function App() {
                   type="button"
                 >
                   <img className="piece-symbol" src={piece.image} alt="" aria-hidden="true" />
+                  <img className="brilliant-icon" src={brilliantIcon} alt="" aria-hidden="true" />
                   <span className="piece-label" aria-hidden="true">{piece.title}</span>
                 </button>
               )}
@@ -46,6 +48,7 @@ function App() {
           )
         })}
       </div>
+      <p className="desktop-note">This page is meant to be viewed on a desktop for the best experience</p>
     </main>
   )
 }
