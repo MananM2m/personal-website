@@ -1,0 +1,128 @@
+.home {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 24px;
+}
+
+.chessboard {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(100%,  min(74svh, 680px));
+  aspect-ratio: 1;
+  border: 1px solid var(--board-edge);
+  background: var(--square-dark);
+  box-shadow: 0 18px 60px rgb(34 42 36 / 9%);
+}
+
+.square {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.square--light {
+  background: var(--square-light);
+}
+
+.square--dark {
+  background: var(--square-dark);
+}
+
+.piece {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  width: 600%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--piece-light);
+  cursor: pointer;
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', serif;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.piece::before {
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  inset-block: 0;
+  left: -33.3333%;
+  width: 133.3333%;
+  border: 3px solid #111;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.piece--dark {
+  color: var(--piece-dark);
+}
+
+.piece-symbol {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 0 0 16.6667%;
+  width: 16.6667%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(0.9);
+}
+
+.piece-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--label-ink);
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.piece:hover,
+.piece:focus-visible,
+.piece--selected {
+  z-index: 3;
+}
+
+.piece:focus-visible {
+  outline: none;
+}
+
+.piece:hover::before,
+.piece:focus-visible::before,
+.piece--selected::before {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .piece-label {
+    padding: 0 8px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
