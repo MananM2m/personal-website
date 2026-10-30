@@ -25,7 +25,7 @@ const pieces = [
 
 const projectCards = [
   {
-    tag: 'Systems',
+    tag: 'Em',
     cardTitle: 'CubeSat power architecture',
     cardDescription: 'Power distribution and design validation for a mission-critical spacecraft platform.',
     cardBullets: ['Subsystem budgets', 'Load behavior', 'Integration constraints'],
@@ -34,13 +34,15 @@ const projectCards = [
     detailBullets: ['Track the needs of each subsystem against the available power budget.', 'Use circuit simulation to examine expected load behavior.', 'Review interfaces and validation needs before integration.'],
   },
   {
-    tag: 'Engineering',
-    cardTitle: 'Electrical design workflows',
-    cardDescription: 'Reusable review and analysis steps for developing reliable hardware.',
-    cardBullets: ['Requirements mapping', 'Traceable reviews', 'Bring-up checks'],
-    detailTitle: 'A repeatable hardware design process',
-    detailDescription: 'This project organizes electrical design work into clear steps, connecting requirements to circuit decisions and verification evidence so design changes are easier to review.',
-    detailBullets: ['Connect system requirements to circuit-level decisions.', 'Keep design review notes and evidence easy to trace.', 'Prepare consistent checks for hardware bring-up.'],
+    tag: 'Embedded Systems',
+    cardTitle: 'ESP desk',
+    cardDescription: 'ESP32 powered controller with programmable screens and macros',
+    cardBullets: ['ESP32', 'C++', 'Python', 'Circuits'],
+    detailTitle: 'An ESP32-powered macro controller',
+    detailDescription: 'ESP desk is a programmable controller built around an ESP32, with customizable screens and macro actions. Its software and supporting circuits bring the controls together in a compact desktop device.',
+    detailBullets: ['This project was built using C++ and python. C++ for the firmware on the ESP32, and python for the backend that controls the macros, automations, and other features.',
+      'I prototyped the circuit for this project on a breadboard',
+       'A full working demo video can be seen in the README file on this projects repo on github'],
   },
   {
     tag: 'Web',
@@ -351,6 +353,16 @@ function App() {
             <span className="project-tag">{selectedProject.tag}</span>
             <h2 id="project-detail-title">{selectedProject.detailTitle}</h2>
             <p>{selectedProject.detailDescription}</p>
+            {selectedProject.cardTitle === 'ESP desk' && (
+              <a
+                className="project-repository-link"
+                href="https://github.com/MananM2m/espdesk"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+            )}
             <h3>Highlights</h3>
             <ul className="project-detail-list">
               {selectedProject.detailBullets.map((bullet) => (
