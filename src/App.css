@@ -94,6 +94,11 @@
   color: #f6f5f0;
 }
 
+.back-navigation {
+  display: grid;
+  justify-items: start;
+}
+
 .back-button {
   display: inline-flex;
   align-items: center;
@@ -168,6 +173,17 @@
 .about-copy {
   display: grid;
   gap: 20px;
+}
+
+.about-projects-link {
+  color: #f6f5f0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-projects-link:hover,
+.about-projects-link:focus-visible {
+  color: #fff;
 }
 
 .about-portrait {
@@ -519,7 +535,7 @@
   padding: 0;
 }
 
-.project-detail-list li {
+.project-detail-list > li {
   position: relative;
   list-style: none;
   padding-left: 26px;
@@ -529,7 +545,18 @@
   line-height: 1.7;
 }
 
-.project-detail-list li::before {
+.links-page .project-detail-list > li::before {
+  top: 0.85em;
+}
+
+.links-page .project-detail-list ul {
+  padding-left: 1.5em;
+  margin: 4px 0 0;
+  list-style: circle;
+  font-size: 0.95em;
+}
+
+.project-detail-list > li::before {
   position: absolute;
   top: 50%;
   left: 0;
@@ -625,6 +652,53 @@
 
 .scroll-arrow--right {
   right: -10px;
+}
+
+.project-detail-page {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  grid-template-areas:
+    ". back ."
+    "previous content next";
+  column-gap: 24px;
+  align-items: center;
+}
+
+.project-detail-page .back-button {
+  grid-area: back;
+  justify-self: start;
+}
+
+.project-detail-content {
+  grid-area: content;
+}
+
+.project-previous {
+  grid-area: previous;
+}
+
+.project-next {
+  grid-area: next;
+}
+
+.project-detail-page .scroll-arrow {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .project-detail-page {
+    grid-template-areas:
+      "previous back next"
+      "content content content";
+    column-gap: 8px;
+  }
+
+  .project-detail-page .back-button {
+    justify-self: center;
+  }
 }
 
 .links-grid,
