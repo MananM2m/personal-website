@@ -19,82 +19,140 @@ const pieces = [
   { square: 10, image: kingImage, title: 'About me', tone: 'light' },
   { square: 18, image: queenImage, title: "Projects I've made", tone: 'dark' },
   { square: 26, image: knightImage, title: "Work I've done", tone: 'light' },
-  { square: 34, image: bishopImage, title: 'Other cool stuff', tone: 'dark' },
+  { square: 34, image: bishopImage, title: 'Coursework and certifications', tone: 'dark' },
   { square: 42, image: rookImage, title: "What's this?", tone: 'light' },
 ]
 
+const pageTitles = {
+  about: 'About me',
+  work: "Work I've done",
+  projects: "Projects I've made",
+  links: 'Coursework and certifications',
+  info: "What's this?",
+}
+
 const projectCards = [
   {
-    tag: 'Systems',
+    tag: 'EPS',
     cardTitle: 'CubeSat power architecture',
-    cardDescription: 'Power distribution and design validation for a mission-critical spacecraft platform.',
+    cardDescription: 'Power distribution and design validation for a CubeSat',
     cardBullets: ['Subsystem budgets', 'Load behavior', 'Integration constraints'],
     detailTitle: 'Designing power for a CubeSat',
-    detailDescription: 'This work explores how electrical power is budgeted, routed, and checked across spacecraft subsystems. The goal is to make the power architecture understandable before hardware integration.',
-    detailBullets: ['Track the needs of each subsystem against the available power budget.', 'Use circuit simulation to examine expected load behavior.', 'Review interfaces and validation needs before integration.'],
+    detailDescription: 'This is my work at the AggieSat Laboratory at Texas A&M. I\'ve been working in a team of 4 others to design the power architecture of the LOKI CubeSat, which is to be deployed on the ISS in 2028.',
+    detailBullets: [
+      'Track the needs of each subsystem against the available power budget',
+      'Use tools such as Altium to design power circuitry',
+      'Conduct trade studies',
+      'Ensure system constraints are met',
+      'Present work periodically to stakeholders or to management in design reviews',
+      (navigate) => (
+        <a
+          className="project-repository-link"
+          href="#work"
+          onClick={(event) => {
+            event.preventDefault()
+            navigate('work')
+          }}
+        >
+          More about my work at AggieSat
+        </a>
+      ),
+    ],
   },
   {
-    tag: 'Engineering',
-    cardTitle: 'Electrical design workflows',
-    cardDescription: 'Reusable review and analysis steps for developing reliable hardware.',
-    cardBullets: ['Requirements mapping', 'Traceable reviews', 'Bring-up checks'],
-    detailTitle: 'A repeatable hardware design process',
-    detailDescription: 'This project organizes electrical design work into clear steps, connecting requirements to circuit decisions and verification evidence so design changes are easier to review.',
-    detailBullets: ['Connect system requirements to circuit-level decisions.', 'Keep design review notes and evidence easy to trace.', 'Prepare consistent checks for hardware bring-up.'],
+    tag: 'Embedded Systems',
+    cardTitle: 'Spotify Controller',
+    repository: 'spotify_controller',
+    cardDescription: 'Wave a hand to pause Spotify, skip tracks with a dial or joystick, and see what is playing on a two-line LCD.',
+    cardBullets: ['Arduino', 'HC-SR04 ultrasonic sensor', 'Python and Spotipy'],
+    detailTitle: 'Gesture control for Spotify',
+    detailDescription: 'An Arduino reads the physical controls and displays the current track and artist on a 16×2 LCD. A Python script connects the device to Spotify over USB serial.',
+    detailBullets: [
+      'Moving a hand within 15 cm of the ultrasonic sensor toggles playback between play and pause',
+      'The Arduino reads a potentiometer or joystick on A0. Values below 200 skip forward and values above 800 go back',
+      'Python translates serial commands into Spotify Web API calls through Spotipy and sends track updates back to the display',
+      'I originally wanted to make a sort of Apple CarPlay system for a really old car we had. I ran into a roadblock which was that this device would have to connect to the internet somehow, so instead this is what I ended up making.'
+    ],
   },
   {
-    tag: 'Web',
-    cardTitle: 'Chess-themed portfolio',
-    cardDescription: 'A React portfolio that uses a chessboard as its navigation.',
-    cardBullets: ['Responsive interface', 'React and Vite', 'Interactive navigation'],
-    detailTitle: 'A portfolio built around the chessboard',
-    detailDescription: 'The site turns a familiar chessboard into a navigation surface. Each piece leads to a section, while a restrained visual system keeps the project and experience content in focus.',
-    detailBullets: ['Build the interface with React and Vite.', 'Use state-driven section changes instead of a separate routing library.', 'Adapt the board and project gallery to different screen sizes.'],
+    tag: 'Embedded Systems',
+    cardTitle: 'ESPDesk',
+    repository: 'espdesk',
+    cardDescription: 'An ESP32 desktop display and macro pad that switches between live system stats, network activity, and timers.',
+    cardBullets: ['ESP32 and ST7789 display', 'Arduino firmware', 'Python plugins'],
+    detailTitle: 'A programmable desktop monitor and macro pad',
+    detailDescription: 'The MODE button cycles through tools on a 240×240 display. The ESP32 runs the timer and stopwatch locally, while a Python app supplies live data from the computer.',
+    detailBullets: [
+      'The firmware filters button bounce and detects long presses, each mode can override the default button macros',
+      'The host sends only the data needed for the active mode over serial and a periodic heartbeat tells the ESP32 that the host is connected',
+      'The Python app loads plugins dynamically, so contributors can add modes without editing the core application. The README includes a demo and plugin guide',
+      'This project was inspired by steam decks. This was also the first project I actually used everyday, I have future plans for it as well which include making a companion app that runs on the PC its connected to.'
+    ],
   },
   {
-    tag: 'Research',
-    cardTitle: 'Signal analysis toolkit',
-    cardDescription: 'An exploration of signal processing and engineering visualization.',
-    cardBullets: ['Sensor data', 'Filtering methods', 'Visual analysis'],
-    detailTitle: 'Exploring signals through analysis',
-    detailDescription: 'This concept focuses on a practical path from raw sensor readings to interpretable plots, with filtering and visualization helping make patterns easier to inspect.',
-    detailBullets: ['Prepare sensor data for analysis.', 'Compare filtering approaches for noisy measurements.', 'Visualize results to review assumptions and trends.'],
+    tag: 'ML',
+    cardTitle: 'Battery prediction model',
+    repository: 'battery-prediction-model',
+    cardDescription: 'A machine learning proof of concept that estimates power draw and remaining runtime from simulated battery readings.',
+    cardBullets: ['Python and scikit-learn', 'XGBoost', 'FastAPI'],
+    detailTitle: 'Estimating battery power and runtime',
+    detailDescription: 'The simulator tracks a single cell as its load, charge, voltage, and temperature change. At each reading, the runtime estimate assumes the load stays at its current level.',
+    detailBullets: [
+      'The simulator models voltage drop from internal resistance and adds noise to power measurements',
+      'Linear regression, random forest, and XGBoost compete separately for each target. Grouped three-fold cross-validation selects the model with the lowest root mean squared error',
+      'Each simulated discharge run belongs entirely to either the training set or the holdout set to prevent data leakage',
+      'A FastAPI service validates incoming readings, returns predictions, and exposes model metadata and readiness checks',
+      'I started this project a long time ago when I was working on a compact ESP device that would run on battery (which I never ended up finishing :<). I recently updated it to reflect ML understanding after finishing some courses on it over the summer. This project is NOT affiliated with AggieSat Lab. '
+    ],
   },
   {
-    tag: 'Hardware',
-    cardTitle: 'PCB debug station',
-    cardDescription: 'A bench concept for faster board debugging and validation.',
-    cardBullets: ['Test-point planning', 'Failure notes', 'Bring-up support'],
-    detailTitle: 'Making board bring-up easier to inspect',
-    detailDescription: 'This bench concept gathers the information and test access needed to investigate a board methodically, from locating useful measurement points to recording what each test reveals.',
-    detailBullets: ['Plan access to important signals and power rails.', 'Document likely failure modes and diagnostic steps.', 'Keep test results organized during subsystem validation.'],
+    tag: 'Web Development',
+cardTitle: 'Chess-themed personal portfolio',
+repository: 'personal-website',
+cardDescription: 'An interactive personal portfolio that replaces conventional website navigation with a chessboard, where each chess piece represents a different section of the website.',
+cardBullets: ['React and JavaScript', 'Custom CSS animations', 'GitHub Pages'],
+detailTitle: 'A personal portfolio built around a chessboard',
+detailDescription: 'A responsive, single-page web application designed to showcase my engineering experience, technical projects, academic background, and personal interests.',
+detailBullets: [
+  'React hooks manage navigation, page transitions, viewport detection, project selection, and other interactive elements without requiring an external routing library',
+  'Custom CSS animations, keyframes, transitions, and hover effects create a cohesive chess-inspired experience without relying on third-party animation libraries',
+  'Responsive layouts use CSS Grid, Flexbox, and media queries to accommodate desktop and mobile devices, with keyboard accessibility and reduced-motion support',
+  'Vite provides the development environment and optimized production builds, while GitHub Actions enables automated deployment through GitHub Pages',
+  'The entire application runs client-side, eliminating the need for a backend server or database',
+  (navigate) => (
+    <>
+      Read more about{' '}
+      <a
+        className="project-repository-link"
+        href="#info"
+        onClick={(event) => {
+          event.preventDefault()
+          navigate('info')
+        }}
+      >
+        what this is
+      </a>
+    </>
+  ),
+],
   },
+  
   {
-    tag: 'Automation',
-    cardTitle: 'Mission ops dashboard',
-    cardDescription: 'A concept interface for telemetry and subsystem status.',
-    cardBullets: ['Subsystem health', 'Key telemetry', 'Status alerts'],
-    detailTitle: 'A clearer view of mission status',
-    detailDescription: 'This dashboard concept brings key subsystem readings into one operational view, helping an operator notice status changes and decide what needs attention.',
-    detailBullets: ['Summarize the current health of each subsystem.', 'Surface the telemetry values most useful to operators.', 'Highlight status changes that may need follow-up.'],
-  },
-  {
-    tag: 'Simulation',
-    cardTitle: 'Thermal trade studies',
-    cardDescription: 'Early thermal modeling to compare design options.',
-    cardBullets: ['Heat paths', 'Risk areas', 'Design margins'],
-    detailTitle: 'Comparing thermal design choices',
-    detailDescription: 'This study concept uses early models to compare how heat moves through a design, making thermal risks and assumptions visible before committing to fabrication.',
-    detailBullets: ['Compare candidate heat paths and interfaces.', 'Identify areas that may need additional thermal attention.', 'Record model assumptions alongside design margins.'],
-  },
-  {
-    tag: 'Data',
-    cardTitle: 'Subsystem health reports',
-    cardDescription: 'Concise reports for engineering evidence and trends.',
-    cardBullets: ['Key measurements', 'Anomaly review', 'Team summaries'],
-    detailTitle: 'Turning subsystem data into useful reports',
-    detailDescription: 'This reporting concept groups engineering measurements into a concise review, connecting important trends and anomalies with context that supports team decisions.',
-    detailBullets: ['Collect the measurements most relevant to subsystem health.', 'Call attention to unusual values and emerging trends.', 'Present findings in a format that supports engineering reviews.'],
+    tag: 'OOP',
+    cardTitle: 'Banking Application',
+    cardDescription: 'A simple showcase of OOP mastery',
+    cardBullets: ['Java', 'Object Oriented Programming', 'Data structures'],
+    detailTitle: 'Desktop banking and account management system ',
+    detailDescription: 'Java-based desktop banking simulation featuring user authentication, account management, transaction tracking, and automated bank statement generation',
+    detailBullets: [
+      'Users can register accounts and authenticate using passwords protected by salted BCrypt hashing', 
+      'HashMaps provide efficient user and account lookup, while LinkedHashMaps maintain timestamped transaction histories in insertion order',
+      'A persistent file-based storage system preserves user credentials, account balances, and transaction histories across application sessions',
+      'Apache PDFBox generates downloadable PDF bank statements containing formatted transaction histories for individual accounts',
+      'The graphical interface is built using Java Swing, with event-driven programming handling user interactions and banking operations',
+      'This is a rather simple project but one I hold dear because its arguably taught me the most valuable things, mostly program design and how to learn new things through research and trial and error. ',
+      'AI wasn\'t mainstream and I certainly didn\'t know how to use it properly so everything was learned through stackoverflow or youtube. My naiveness can be seen by how the readme says to read a pdf file in the repo.'
+    ],
   },
 ]
 
@@ -105,6 +163,49 @@ function App() {
   const [isDesktop, setIsDesktop] = useState(false)
   const [copiedContact, setCopiedContact] = useState(null)
   const [selectedProject, setSelectedProject] = useState(null)
+
+  const [pageHistory, setPageHistory] = useState([])
+  const previous = pageHistory.at(-1)
+
+  function navigate(page) {
+    setPageHistory((history) => [...history, { page: activePage, project: selectedProject }])
+    setActivePage(page)
+  }
+
+  function goBack() {
+    setPageHistory((history) => history.slice(0, -1))
+    setSelectedProject(previous.project)
+    setActivePage(previous.page)
+  }
+
+  function returnToBoard() {
+    setPageHistory([])
+    setSelectedProject(null)
+    setActivePage('home')
+  }
+
+  const backNavigation = (
+    <nav className="back-navigation" aria-label="Back navigation">
+      {previous && (
+        <button className="back-button" onClick={goBack} type="button">
+          <span aria-hidden="true">&larr;</span> Back to {previous.page === 'project-detail'
+            ? previous.project.cardTitle
+            : pageTitles[previous.page]}
+        </button>
+      )}
+      <button className="back-button" onClick={returnToBoard} type="button">
+        <span aria-hidden="true">&larr;</span> Back to board
+      </button>
+    </nav>
+  )
+
+  function changeProject(direction) {
+    setSelectedProject((current) => {
+      const index = projectCards.indexOf(current)
+      return projectCards[(index + direction + projectCards.length) % projectCards.length]
+    })
+  }
+
   const projectsRef = useRef(null)
   const pieceAtSquare = new Map(pieces.map((piece) => [piece.square, piece]))
 
@@ -169,9 +270,7 @@ function App() {
         </div>
       ) : activePage === 'about' ? (
         <section className="about-page" aria-labelledby="about-title">
-          <button className="back-button" onClick={() => setActivePage('home')} type="button">
-            <span aria-hidden="true">←</span> Back to board
-          </button>
+          {backNavigation}
           <h2 id="about-title">About me</h2>
           <div className="about-content">
             <div className="about-portrait">
@@ -182,14 +281,25 @@ function App() {
               <p>
                 Hello, welcome to my portfolio! My name is Manan Mishra and I'm from Austin. I am currently studying Computer
                 Engineering at Texas A&M University, and I also have a minor in Mathematics. I have a strong background in both
-                hardware and software engineering (check out my projects!), and an interest in embedded systems. I enjoy working
+                hardware and software engineering (check out my{' '}
+                <a
+                  className="about-projects-link"
+                  href="#projects"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('projects')
+                  }}
+                >
+                  projects
+                </a>
+                ), and an interest in embedded systems, and am wanting to learn more about and work with semiconductors as well (namely chip architecture and design). I enjoy working
                 with technology, and learning more things about it. I hope to one day make somewhat an impact in society with the
-                skills and knowledge I gather. Other than that, I love music, videogames, anime, and chess(really??).
+                skills and knowledge I gather.
               </p>
               <div className="about-facts">
                 <article className="about-fact">
                   <span className="fact-label">University</span>
-                  <h3>Texas A&amp;M</h3>
+                  <h3>Texas A&amp;M, College Station</h3>
                 </article>
                 <article className="about-fact">
                   <span className="fact-label">Major</span>
@@ -240,9 +350,7 @@ function App() {
         </section>
       ) : activePage === 'work' ? (
         <section className="work-page" aria-labelledby="work-title">
-          <button className="back-button" onClick={() => setActivePage('home')} type="button">
-            <span aria-hidden="true">←</span> Back to board
-          </button>
+          {backNavigation}
           <h2 id="work-title">Work I&apos;ve done</h2>
           <div className="work-content">
             <article className="experience">
@@ -255,24 +363,24 @@ function App() {
               </div>
               <h4>Systems Engineer, Electrical Power Subsystem</h4>
               <p>
-                Working on the AggieSat-8 CubeSat electrical power subsystem,
+                Working on the LOKI (recently renamed, might appear as AGS8 someplaces) CubeSat electrical power subsystem,
                 designing and integrating spacecraft power distribution from the
                 International Space Station.
               </p>
               <ul>
                 <li>Manage a 60 W power budget and distribute power across four spacecraft subsystems.</li>
                 <li>Translate system requirements into circuit, PCB, battery-management, and interface design considerations.</li>
-                <li>Develop and simulate circuits with Altium Designer and NI Multisim, using Python for engineering analysis.</li>
+                <li>Develop and simulate circuits with Altium Designer</li>
                 <li>Support verification, validation, hardware integration, and debugging during bring-up and design reviews.</li>
+                <li>More than technical concepts, working on this project has taught me how to properly work as an effective engineer and teammate, and interact with engineers of diverse backgrounds and specializations. </li>
+                <li>I've also been versed in Systems Engineering concepts including design processes, how to conduct trade studies, verify and write requirements, and present work in design reviews effectively.</li>
               </ul>
             </article>
           </div>
         </section>
       ) : activePage === 'projects' ? (
         <section className="projects-page" aria-labelledby="projects-title">
-          <button className="back-button" onClick={() => setActivePage('home')} type="button">
-            <span aria-hidden="true">←</span> Back to board
-          </button>
+          {backNavigation}
           <div className="page-header">
             <h2 id="projects-title">Projects I&apos;ve made</h2>
             <a
@@ -347,71 +455,177 @@ function App() {
           <button className="back-button" onClick={() => setActivePage('projects')} type="button">
             <span aria-hidden="true">←</span> Back to projects
           </button>
+          <button
+            className="scroll-arrow project-previous"
+            type="button"
+            aria-label="Previous project"
+            onClick={() => changeProject(-1)}
+          >
+            ‹
+          </button>
+          <button
+            className="scroll-arrow project-next"
+            type="button"
+            aria-label="Next project"
+            onClick={() => changeProject(1)}
+          >
+            ›
+          </button>
           <div className="project-detail-content">
             <span className="project-tag">{selectedProject.tag}</span>
-            <h2 id="project-detail-title">{selectedProject.detailTitle}</h2>
+            <h2 id="project-detail-title" aria-live="polite">{selectedProject.detailTitle}</h2>
             <p>{selectedProject.detailDescription}</p>
+            {selectedProject.repository && (
+              <a
+                className="project-repository-link"
+                href={`https://github.com/MananM2m/${selectedProject.repository}#readme`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+               </a>
+            )}
+            {selectedProject.cardTitle === 'CubeSat power architecture' && (
+              <a
+                className="project-repository-link"
+                href="https://aggiesat.tamu.edu/ags8/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Project Page
+              </a>
+            )}
+            {selectedProject.cardTitle === 'Banking Application' && (
+              <a
+                className="project-repository-link"
+                href="https://github.com/MananM2m/BankAppV2"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Github
+              </a>
+            )}
             <h3>Highlights</h3>
             <ul className="project-detail-list">
-              {selectedProject.detailBullets.map((bullet) => (
-                <li key={`${selectedProject.detailTitle}-${bullet}`}>{bullet}</li>
+              {selectedProject.detailBullets.map((bullet, index) => (
+                <li key={`${selectedProject.detailTitle}-${index}`}>
+                  {typeof bullet === 'function' ? bullet(navigate) : bullet}
+                </li>
               ))}
             </ul>
           </div>
         </section>
       ) : activePage === 'links' ? (
-        <section className="links-page" aria-labelledby="links-title">
-          <button className="back-button" onClick={() => setActivePage('home')} type="button">
-            <span aria-hidden="true">←</span> Back to board
-          </button>
-          <h2 id="links-title">Other cool stuff</h2>
-          <div className="links-grid">
-            <a className="link-card" href="https://github.com/MananM2m/" target="_blank" rel="noreferrer">
-              <span className="link-tag">Code</span>
-              <h3>GitHub</h3>
-              <p>Projects, experiments, and code I&apos;m actively building.</p>
-            </a>
-            <a className="link-card" href={resumePdf} target="_blank" rel="noreferrer">
-              <span className="link-tag">Resume</span>
-              <h3>Resume</h3>
-              <p>My credentials, experience, and technical background.</p>
-            </a>
-            <a className="link-card" href="https://www.chess.com/member/mananm2m" target="_blank" rel="noreferrer">
-              <span className="link-tag">Game</span>
-              <h3>Chess</h3>
-              <p>My competitive chess profile and ongoing training.</p>
-            </a>
-          </div>
+        <section className="links-page" aria-label="Coursework and certifications">
+          {backNavigation}
+          <h2>Relevant Coursework</h2>
+          <ul className="project-detail-list">
+              <li>
+                Data Structures and Algorithms
+                <ul>
+                  <li>Design and implementation of abstract data types, stacks, queues, lists, graphs, hashing, sorting and searching algorithms, with asymptotic analysis of runtime and memory efficiency</li>
+                </ul>
+              </li>
+              <li>
+                Digital Systems Design
+                <ul>
+                  <li>Fundamentals of combinational and sequential logic, emphasizing the design and implementation of practical digital hardware systems</li>
+                </ul>
+              </li>
+              <li>
+                Electrical Circuit Theory
+                <ul>
+                  <li>Analysis of resistive circuits, operational amplifiers, capacitors and inductors, AC power, sinusoidal steady-state behavior, transformers, resonance, and circuit simulation</li>
+                </ul>
+              </li>
+              <li>
+                Physics – Electricity and Magnetism
+                <ul>
+                  <li>Calculus-based study of electromagnetic phenomena, fundamental principles of electricity and magnetism, and engineering applications involving electric charges, electromagnetic fields, and electrical circuits</li>
+                </ul>
+              </li>
+              <li>
+                Program Design and Concepts
+                <ul>
+                  <li>Computational problem-solving, algorithm design, data types, object-oriented programming, encapsulation, abstraction, dynamic memory management, and robust error handling</li>
+                </ul>
+              </li>
+              <li>
+                Discrete Structures for Computing
+                <ul>
+                  <li>Mathematical foundations of computer science, including logic, proof techniques, set theory, relations, combinatorics, algorithm correctness and performance, and computational models such as finite state machines and Turing machines</li>
+                </ul>
+              </li>
+              <li>
+                Statistics
+                <ul>
+                  <li>Fundamentals of probability, probability distributions, sampling methods, descriptive statistics, statistical inference, hypothesis testing, linear regression, and analysis of variance (ANOVA)</li>
+                </ul>
+              </li>
+              <li>
+                Differential Equations
+                <ul>
+                  <li>Analytical methods for solving ordinary differential equations, including power series solutions, Laplace transforms, and systems of differential equations</li>
+                </ul>
+              </li>
+              <li>
+                Calculus I, II, and III
+                <ul>
+                  <li>Limits, continuity, differentiation, integration, and applications involving optimization and rates of change</li>
+                  <li>Advanced integration techniques, applications involving area, volume and work, improper integrals, numerical integration, and infinite, power, and Taylor series</li>
+                  <li>Multivariable and vector calculus, including partial and directional differentiation, gradients, multiple integration, line and surface integrals, and Green’s and Stokes’ theorems</li>
+                </ul>
+              </li>
+              <li>
+                Physics – Newtonian Mechanics
+                <ul>
+                  <li>Calculus-based introduction to Newtonian mechanics, emphasizing the application of physical laws of motion to scientific and engineering problems</li>
+                </ul>
+              </li>
+            </ul>
+          <h2>Certifications</h2>
+          <ul className="project-detail-list">
+            <li>
+              CompTIA Security+ CE
+              <ul>
+                <li>Earned 2025</li>
+                <li>Expires 2028</li>
+              </ul>
+            </li>
+            <li>
+              IT specialist - Java (Certiport)
+              <ul>
+                <li>Earned 2024</li>
+              </ul>
+            </li>
+            <li>
+              OSHA 10
+              <ul>
+                <li>Earned 2025</li>
+              </ul>
+            </li>
+          </ul>
         </section>
       ) : activePage === 'info' ? (
-        <section className="info-page" aria-labelledby="info-title">
-          <button className="back-button" onClick={() => setActivePage('home')} type="button">
-            <span aria-hidden="true">←</span> Back to board
-          </button>
-          <h2 id="info-title">What&apos;s this?</h2>
-          <div className="info-grid">
-            <article className="info-card">
-              <h3>Portfolio concept</h3>
-              <p>
-                This section is a placeholder for the larger story behind the site and its visual theme.
-                It gives the board-based portfolio a final destination with room for future context.
-              </p>
-            </article>
-            <article className="info-card">
-              <h3>Why the chessboard</h3>
-              <p>
-                The chess motif is meant to feel intentional and memorable, using each piece as a launchpad
-                for a different part of my work, background, and interests.
-              </p>
-            </article>
-            <article className="info-card">
-              <h3>Future updates</h3>
-              <p>
-                I can replace these blocks with a more detailed bio, mission statement, or explanation of the
-                design decisions as the portfolio evolves.
-              </p>
-            </article>
-          </div>
+        <section className="links-page" aria-label="What’s this?">
+          {backNavigation}
+          <h2>What's this?</h2>
+          <ul className="project-detail-list">
+            <li>I created this website to showcase my projects and accomplishments as well as serve as a 
+              companion to my resume for recruiters. Resumes are too short and I can't go into extensive detail
+              about things, which is what I use this for. This is also a creative place that I get to customize and
+              create however I choose. 
+            </li>
+            <li>This website was built using React and JavaScript. It uses Vite as the development and build tool. CSS handles layouts, animations, and other styling and React hooks manage the interactive buttons, page transitions, and navigation.</li>
+            <li>Yes, a lot of site functionality is written by AI. It's no longer practical to handwrite code
+              when such tools are available. However, the design, ideas, and words on every page are original. </li>
+          </ul>
+          <h2>Why a chessboard?</h2>
+          <ul className="project-detail-list">
+            <li>Chess is one of my strongest and oldest passions. My first ever experience with coding was trying to create a chess engine in Scratch. That obviously didn't work out but it introduced me to programming. Things like chess, which are seemingly such perfect creations is what inspires me to create things of my own. The innate nature of Engineering is creating, which is where my interest in it comes from at a very foundational level.</li>
+            <li>If you like this design, feel free to use any part, animation, or design element yourself. You can even go ahead and copy the entire site and put your own information :) The source code and extensive instructions for customization can be found on my Github.</li>
+            <li>A much more complicated chess engine is the current project I'm working on, it'll come on this page soon!</li>
+          </ul>
         </section>
       ) : (
         <div className="chessboard" role="group" aria-label="Choose a section">
@@ -434,7 +648,7 @@ function App() {
                         piece.title === 'About me' ||
                         piece.title === "Work I've done" ||
                         piece.title === "Projects I've made" ||
-                        piece.title === 'Other cool stuff' ||
+                        piece.title === 'Coursework and certifications' ||
                         piece.title === "What's this?"
                       ) {
                         setTransition({
@@ -445,7 +659,7 @@ function App() {
                                 ? 'work'
                                 : piece.title === "Projects I've made"
                                   ? 'projects'
-                                  : piece.title === 'Other cool stuff'
+                                  : piece.title === 'Coursework and certifications'
                                     ? 'links'
                                     : 'info',
                           image: piece.image,
