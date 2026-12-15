@@ -580,68 +580,7 @@ Additional documentation:
 
 ---
 
-## Design Philosophy
-
-This website was designed around several principles.
-
-**Personal identity:** The chess-inspired interface reflects my interests instead of relying on a conventional portfolio template.
-
-**Simplicity:** The application avoids unnecessary infrastructure and dependencies wherever practical.
-
-**Interactivity:** Navigation and transitions make exploring the portfolio an interactive experience.
-
-**Extensibility:** Structured project data and reusable rendering patterns allow the portfolio to evolve alongside my technical experience.
-
-**Performance:** Static hosting and optimized production bundling keep the deployment architecture lightweight.
-
-**Intentional design:** Visual elements, typography, animations, and navigation are designed around a consistent chess-inspired theme.
-
----
-
-## Future Improvements
-
 The portfolio will continue to evolve as I gain additional engineering experience and complete new projects.
-
-Potential improvements include:
-
-- Dedicated project URLs and shareable links.
-- Additional project demonstrations and technical documentation.
-- Expanded academic and technical skills sections.
-- Improved search engine optimization.
-- Social media preview cards.
-- Automated component and integration testing.
-- Automated accessibility and performance checks.
-- Further improvements to mobile navigation.
-- Privacy-conscious website analytics.
-- Continued refinement of animations and visual interactions.
-
----
-
-## About the Developer
-
-My name is Manan Mishra, and I am a Computer Engineering student at Texas A&M University with a minor in Mathematics.
-
-My technical interests include embedded systems, software engineering, hardware design, machine learning, and the integration of hardware and software systems.
-
-I am involved in spacecraft electrical power subsystem engineering through the AggieSat Laboratory at Texas A&M University. Outside of engineering, I enjoy music, chess, video games, and exploring new technologies.
-
-This portfolio serves as a continuously evolving collection of my work, experiences, and interests.
-
-## Contact
-
-- **Portfolio:** [mananmishra.dev](https://mananmishra.dev) (intended domain)
-- **GitHub:** [github.com/MananM2m](https://github.com/MananM2m)
-- **Email:** manan.mishra@tamu.edu
-- **Chess.com:** [MananM2m](https://www.chess.com/member/mananm2m)
-
-## License and Attribution
-
-You are welcome to copy, adapt, and reuse the original source code, design elements, and animations that I created for this portfolio, including using the site as a starting point for your own website. Credit is appreciated, but not required for those original materials.
-
-Please replace my personal information, photograph, resume, and other identifying content with your own. Third-party graphics, logos, icons, dependencies, and other assets remain subject to their respective ownership and licensing terms; this permission does not override those terms. Retain any required third-party attribution and license notices, or replace assets you do not have permission to reuse.
-
----
 
 Designed and developed by **Manan Mishra**.
 
-*An intersection of engineering, creativity, and chess.*
