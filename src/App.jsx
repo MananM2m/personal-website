@@ -60,6 +60,23 @@ const projectCards = [
     ],
   },
   {
+  tag: 'Systems Programming & Computer Architecture',
+  cardTitle: 'Chess Engine *IN PROGRESS*',
+  repository: 'chess_engine',
+  cardDescription: 'A chess engine built from scratch in C++20, focused on efficient bitboard representations, low-level optimization, and computer architecture research.',
+  cardBullets: ['C++20 and 64-bit bitboards', 'SIMD and AVX-512 optimization', 'Performance benchmarking and assembly analysis'],
+  detailTitle: 'High-performance chess engine from scratch',
+  detailDescription: 'An ongoing project exploring the intersection of algorithms, systems programming, and computer architecture. The engine uses a modular bitboard-based architecture designed for efficient move generation, position evaluation, and search, with future plans for FPGA or ASIC-based hardware acceleration.',
+  detailBullets: [
+    'Designed a compact board representation using twelve 64-bit bitboards with 96 bytes of piece storage and no dynamic allocation.',
+    'Implemented bitwise manipulation, directional shifts, bit scanning, population counting, and board mutation operations from scratch.',
+    'Benchmarked four population-count algorithms across six input distributions and three compiler configurations, achieving a 27.6× improvement in bulk population-count throughput through native compilation.',
+    'Analyzed generated x86 assembly to investigate compiler pattern recognition, hardware population-count instructions, SWAR, and AVX-512 vectorization.',
+    'Developed comprehensive compile-time and runtime tests covering over 96,000 forward and reverse piece movements and 10,000 randomized test steps, with automated CI across Windows, Linux, and macOS.',
+    'I started this project to deepen my understanding of low-level programming and computer architecture. My long-term goal is to explore hardware-software co-design by developing dedicated chess-engine acceleration modules.'
+  ],
+},
+  {
     tag: 'Embedded Systems',
     cardTitle: 'Spotify Controller',
     repository: 'spotify_controller',
